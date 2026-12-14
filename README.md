@@ -76,7 +76,7 @@ primitives (zero custom definitions, zero `_private` constants) and proved in
 | `PowerTransitiveOperators.exists_rank_one_operator_l2` | Non-vacuity: `∃ F : lp (fun _ : ℕ => ℂ) 2 →L[ℂ] lp (fun _ : ℕ => ℂ) 2, Module.finrank ℂ (LinearMap.range F.toLinearMap) = 1` |
 | `PowerTransitiveOperators.halmos_all_powers_isp_with_arbitrary_decay_l2` | For every `φ : ℕ → ℝ` (`∀ k, 0 < φ k`), `∃ T` with `‖T‖ ≤ 1`, `∀ k ≥ 1, ‖T ^ k‖ ≤ (φ k) ^ k`, and every closed `T ^ m`-invariant subspace (`m ≥ 1`) is `⊥` or `⊤` |
 | `PowerTransitiveOperators.all_powers_tcaciuc_counterexample_l2` | `∃ T` (`‖T‖ ≤ 1`, `‖T ^ k‖ ≤ (((k + 1)²)⁻¹) ^ k`) such that for every `m ≥ 1`, `T ^ m` is transitive, super-quasinilpotent, has `k ‖(T ^ m) ^ k‖ ^ (1/k) → 0`, `spectrum ℂ (T ^ m) = {0}`, `spectralRadius ℂ (T ^ m) = 0`, and for every rank-one `F` and `α ≠ 0`, `T ^ m + α • F` has infinitely many non-zero eigenvalues, infinite non-zero spectrum, positive spectral radius, and stability set `{0}` |
-| `PowerTransitiveOperators.exists_separable_hilbert_all_powers_tcaciuc` | Existential separable infinite-dimensional complex Hilbert-space formulation of the all-powers counterexample |
+| `PowerTransitiveOperators.exists_separable_hilbert_all_powers_tcaciuc` | Existential separable infinite-dimensional complex Hilbert-space formulation of the all-powers quasinilpotent transitive contraction and rank-one perturbation counterexample (stronger super-quasinilpotent decay bounds are in `all_powers_tcaciuc_counterexample_l2`) |
 | `PowerTransitiveOperators.not_tcaciuc_question_one_l2` | Direct negation of Tcaciuc's 2019 Question 1 on `lp (fun _ : ℕ => ℂ) 2` |
 
 ## Module and Declaration Index

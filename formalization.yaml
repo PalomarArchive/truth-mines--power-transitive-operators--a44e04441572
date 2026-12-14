@@ -10,19 +10,20 @@ project:
     φ : ℕ → ℝ, there exists a bounded linear contraction T on ℓ²(ℕ, ℂ) (`‖T‖ ≤ 1`) satisfying
     the all-k power norm bound `‖T ^ k‖ ≤ (φ k) ^ k` for every k ≥ 1 such that every positive
     power `T ^ m` (`m ≥ 1`) has no non-trivial closed invariant subspaces (`M = ⊥ ∨ M = ⊤`).
-    Second (`all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`,
-    and `not_tcaciuc_question_one_l2`), specializing φ(k) = ((k + 1)²)⁻¹ yields a single bounded
-    contraction T on ℓ²(ℕ, ℂ) such that for every integer m ≥ 1, `T ^ m` is transitive and
-    super-quasinilpotent (`∀ C > 0, ∃ M > 0, ∀ n, ‖(T ^ m) ^ n‖ ≤ M * (C ^ n / n!)` and
-    `lim_{k → ∞} k * ‖(T ^ m) ^ k‖ ^ (1 / k) = 0`), satisfies `spectrum ℂ (T ^ m) = {0}` and
+    Second (`all_powers_tcaciuc_counterexample_l2`), specializing φ(k) = ((k + 1)²)⁻¹ yields a
+    single bounded contraction T on ℓ²(ℕ, ℂ) such that for every integer m ≥ 1, `T ^ m` is
+    transitive and super-quasinilpotent (`∀ C > 0, ∃ M > 0, ∀ n, ‖(T ^ m) ^ n‖ ≤ M * (C ^ n / n!)`
+    and `lim_{k → ∞} k * ‖(T ^ m) ^ k‖ ^ (1 / k) = 0`), satisfies `spectrum ℂ (T ^ m) = {0}` and
     `spectralRadius ℂ (T ^ m) = 0`, and for every bounded rank-one operator F
     (`Module.finrank ℂ (LinearMap.range F.toLinearMap) = 1`) and every α ≠ 0, the perturbed
     operator `T ^ m + α • F` possesses infinitely many distinct non-zero eigenvalues, has
     infinite non-zero spectrum, satisfies `0 < spectralRadius ℂ (T ^ m + α • F)`, and has
     trivial spectral-radius stability set
     `{α : ℂ | spectralRadius ℂ (T ^ m + α • F) ≤ spectralRadius ℂ (T ^ m)} = {0}`. In
-    particular, this refutes Adi Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195)
-    on ℓ²(ℕ, ℂ). Challenge.lean also certifies separability (`l2_separable`),
+    particular, this yields the existential separable complex Hilbert-space quasinilpotent
+    counterexample (`exists_separable_hilbert_all_powers_tcaciuc`) and directly refutes Adi
+    Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195) on ℓ²(ℕ, ℂ)
+    (`not_tcaciuc_question_one_l2`). Challenge.lean also certifies separability (`l2_separable`),
     infinite-dimensionality (`l2_not_finiteDimensional`), and existence of bounded rank-one
     operators (`exists_rank_one_operator_l2`). The coupled-block modules under
     `PowerTransitiveOperators/CoupledBlocks/` adapt `anthropics/formal-math`
@@ -269,11 +270,11 @@ alignment:
       lean: "PowerTransitiveOperators.halmos_all_powers_isp_with_arbitrary_decay_l2"
       module: Challenge
       status: proved
-    - source: "Unified all-powers super-quasinilpotent transitive contraction on ℓ²(ℕ, ℂ) with infinitely many non-zero eigenvalues of T^m + α•F and trivial stability set K(T^m, F) = {0} for every m ≥ 1, rank-one F, and α ≠ 0"
+    - source: "Unified all-powers super-quasinilpotent (factorial decay and k‖(T^m)^k‖^(1/k) → 0) transitive contraction on ℓ²(ℕ, ℂ) with infinitely many non-zero eigenvalues of T^m + α•F and trivial stability set K(T^m, F) = {0} for every m ≥ 1, rank-one F, and α ≠ 0"
       lean: "PowerTransitiveOperators.all_powers_tcaciuc_counterexample_l2"
       module: Challenge
       status: proved
-    - source: "Existential separable infinite-dimensional complex Hilbert-space formulation of the all-powers super-quasinilpotent rank-one perturbation counterexample"
+    - source: "Existential separable infinite-dimensional complex Hilbert-space formulation of the all-powers quasinilpotent transitive contraction and rank-one perturbation counterexample (the stronger super-quasinilpotent factorial decay and root-norm limit are stated in all_powers_tcaciuc_counterexample_l2)"
       lean: "PowerTransitiveOperators.exists_separable_hilbert_all_powers_tcaciuc"
       module: Challenge
       status: proved
