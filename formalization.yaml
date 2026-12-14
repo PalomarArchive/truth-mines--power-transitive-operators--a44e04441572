@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "All-Powers Transitive Operators with Arbitrary Decay and Negative Resolution of Tcaciuc's Question 1 on ℓ²(ℕ, ℂ)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving two operator-theoretic theorems on
+    the separable infinite-dimensional complex Hilbert space ℓ²(ℕ, ℂ) (`lp (fun _ : ℕ => ℂ) 2`),
+    stated directly in terms of Mathlib primitives with zero custom definitions in Challenge.lean.
+    First (`halmos_all_powers_isp_with_arbitrary_decay_l2`), for every positive sequence
+    φ : ℕ → ℝ, there exists a bounded linear contraction T on ℓ²(ℕ, ℂ) (`‖T‖ ≤ 1`) satisfying
+    the all-k power norm bound `‖T ^ k‖ ≤ (φ k) ^ k` for every k ≥ 1 such that every positive
+    power `T ^ m` (`m ≥ 1`) has no non-trivial closed invariant subspaces (`M = ⊥ ∨ M = ⊤`).
+    Second (`all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`,
+    and `not_tcaciuc_question_one_l2`), specializing φ(k) = ((k + 1)²)⁻¹ yields a single bounded
+    contraction T on ℓ²(ℕ, ℂ) such that for every integer m ≥ 1, `T ^ m` is transitive and
+    super-quasinilpotent (`∀ C > 0, ∃ M > 0, ∀ n, ‖(T ^ m) ^ n‖ ≤ M * (C ^ n / n!)` and
+    `lim_{k → ∞} k * ‖(T ^ m) ^ k‖ ^ (1 / k) = 0`), satisfies `spectrum ℂ (T ^ m) = {0}` and
+    `spectralRadius ℂ (T ^ m) = 0`, and for every bounded rank-one operator F
+    (`Module.finrank ℂ (LinearMap.range F.toLinearMap) = 1`) and every α ≠ 0, the perturbed
+    operator `T ^ m + α • F` possesses infinitely many distinct non-zero eigenvalues, has
+    infinite non-zero spectrum, satisfies `0 < spectralRadius ℂ (T ^ m + α • F)`, and has
+    trivial spectral-radius stability set
+    `{α : ℂ | spectralRadius ℂ (T ^ m + α • F) ≤ spectralRadius ℂ (T ^ m)} = {0}`. In
+    particular, this refutes Adi Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195)
+    on ℓ²(ℕ, ℂ). Challenge.lean also certifies separability (`l2_separable`),
+    infinite-dimensionality (`l2_not_finiteDimensional`), and existence of bounded rank-one
+    operators (`exists_rank_one_operator_l2`). The coupled-block modules under
+    `PowerTransitiveOperators/CoupledBlocks/` adapt `anthropics/formal-math`
+    (`isp-hilbert-spaces`, commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b`, Apache-2.0; see
+    `LICENSE-APACHE` and `NOTICE`), while original modules use the repository MIT license (`LICENSE`).
+    Scope boundary: Banach spaces outside separable complex Hilbert spaces and rank-two or higher
+    finite-rank perturbations are outside scope. All 7 theorems in Solution.lean match
+    Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide,
+    and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.FA
+  msc2020:
+    - "47A15"
+    - "47A55"
+    - "47A10"
+    - "47A16"
+sources:
+  - title: "A counterexample to the invariant subspace problem on ℓ²"
+    type: paper
+    id: "https://hexagonmath.org/2612.00240v1"
+    location: "Hexagon preprint hexagon:2612.00240v1 (2026-12-02)"
+    authors:
+      - Anthropic
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Introduces the Hilbert-space coupled-block tower construction disproving the single-power
+      invariant subspace problem on ℓ²(ℕ, ℂ) (Hexagon metadata lists author "Anthropic"; the
+      preprint PDF credits Claude (Anthropic)), accompanied by the Apache-2.0 Lean 4 repository
+      `anthropics/formal-math` (`isp-hilbert-spaces`, commit
+      `6bb031d7ecd6f25331359cd20e5d4333f389da9b`, listed in `related_formalizations`). This
+      formalization adapts and generalizes the five coupled-block modules under
+      `PowerTransitiveOperators/CoupledBlocks/` (Apache-2.0, preserving all upstream copyright
+      and Mathlib sub-attributions; see `NOTICE` and `LICENSE-APACHE`) from quadratic `X ^ 2`
+      ideals to cubic `X ^ 3` ideals with 2-root and 3-root discrete-Fourier splitting,
+      prescribed slot-count divisibility, decoupled post-dimension decay bounds, and joint
+      `(T^2, T^3)`-transitivity, then builds the original alternating-tower decay and rank-one
+      perturbation modules on top of them.
+  - title: "On quasinilpotent operators and the invariant subspace problem"
+    type: paper
+    id: "doi:10.1016/j.jmaa.2019.04.026"
+    location: "Journal of Mathematical Analysis and Applications 477 (2019), 187-195, Question 1"
+    authors:
+      - Adi Tcaciuc
+    relationship: background
+    note: >-
+      Poses Question 1 asking whether every quasinilpotent bounded operator Q on an
+      infinite-dimensional Banach space admits a bounded rank-one operator F such that Q + F
+      remains quasinilpotent, and connects rank-one perturbations of quasinilpotent operators to
+      the invariant subspace problem. `not_tcaciuc_question_one_l2` and
+      `all_powers_tcaciuc_counterexample_l2` resolve Question 1 in the negative on ℓ²(ℕ, ℂ)
+      simultaneously for every positive power `T ^ m`.
+  - title: "Bounded spectral radii of rank-one perturbationsand invariant subspaces"
+    type: paper
+    id: "doi:10.48550/arXiv.2612.04103"
+    location: "arXiv:2612.04103v2 (2026-12-09)"
+    authors:
+      - Janko Bračič
+      - Roman Drnovšek
+      - Marko Kandić
+      - Vladimir Müller
+      - Aljoša Peperko
+    relationship: background
+    note: >-
+      Studies the spectral-radius stability set K(T, F) = {α ∈ ℂ | r(T + α F) ≤ r(T)} for
+      rank-one perturbations F of bounded operators, extending Tcaciuc's characterization and
+      showing that for a quasinilpotent operator T with n ‖T^n‖^(1/n) → 0 and non-zero pairing
+      ⟨x, ξ⟩ ≠ 0, T + α F has a non-zero eigenvalue for every α ≠ 0. (The title retains the exact
+      arXiv spelling "perturbationsand".) Our `all_powers_tcaciuc_counterexample_l2` constructs
+      an explicit contraction T on ℓ²(ℕ, ℂ) whose every positive power T^m satisfies
+      k ‖(T^m)^k‖^(1/k) → 0, is transitive, has infinitely many non-zero eigenvalues for
+      T^m + α • F (for every rank-one F and every α ≠ 0), and has K(T^m, F) = {0}.
+  - title: "Ten problems in Hilbert space"
+    type: paper
+    id: "doi:10.1090/s0002-9904-1970-12502-2"
+    location: "Bulletin of the American Mathematical Society 76 (1970), 887-934"
+    authors:
+      - P. R. Halmos
+    relationship: background
+    note: >-
+      Classical background on transitive and intransitive bounded Hilbert-space operators and the
+      behavior of invariant-subspace lattices under algebraic operations (such as Problem 3 on
+      inverses of intransitive operators). Note that all-powers transitivity is a companion
+      question in this line of work rather than one of Halmos's ten numbered problems; the
+      identifier `halmos_all_powers_isp_with_arbitrary_decay_l2` is kept from the source
+      development.
+  - title: "Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces"
+    type: paper
+    id: "doi:10.48550/arXiv.2612.11974"
+    location: "arXiv:2612.11974 (2026-12-07)"
+    authors:
+      - Catalin Badea
+    relationship: background
+    note: >-
+      Recent Hilbert-space invariant subspace study showing abundance of quasinilpotent,
+      quasidiagonal transitive operators on real and complex separable Hilbert spaces.
+  - title: "A Hilbert space operator without non-trivial closed invariant subspaces: The coupled-block construction explained"
+    type: paper
+    id: "https://hexagonmath.org/2612.00458v1"
+    location: "Hexagon preprint hexagon:2612.00458v1 (2026-12-04)"
+    authors:
+      - Catalin Badea
+    relationship: background
+    note: >-
+      Expository account of the coupled-block construction from hexagon:2612.00240v1.
+  - title: "Finite cyclic gradings of transitive quasinilpotent operators and their generated radical Banach algebras"
+    type: paper
+    id: "https://hexagonmath.org/2612.00726v1"
+    location: "Hexagon preprint hexagon:2612.00726v1 (2026-12-08)"
+    authors:
+      - Jonathon Sendall
+    relationship: background
+    note: >-
+      Complementary direction on powers of transitive quasinilpotent operators: constructs
+      transitive quasinilpotent operators T whose power T^m admits finite cyclic gradings
+      (nontrivial reducing subspaces), contrasting with the all-powers transitive operators
+      constructed here.
+related_formalizations:
+  - id: "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces"
+    relationship: adapts
+    note: >-
+      Upstream Apache-2.0 Lean 4 formalization of the single-power invariant subspace problem
+      counterexample on ℓ²(ℕ, ℂ). The five modules under `PowerTransitiveOperators/CoupledBlocks/`
+      adapt and generalize its coupled-block tower infrastructure under Apache-2.0 (see `NOTICE`
+      and `LICENSE-APACHE`).
+  - id: "PALOMAR-2026-12-12-000014"
+    relationship: builds-on
+    note: >-
+      Palomar Registry entry by Mira Leung ("Disproof of the Invariant Subspace Problem on
+      Separable Complex Hilbert Space") formalizing the single-power Hilbert-space ISP disproof
+      from `anthropics/formal-math`. This repository builds on that coupled-block foundation to
+      establish all-powers transitivity with arbitrary prescribed all-k power decay and the
+      all-powers negative resolution of Tcaciuc's 2019 Question 1.
+  - id: "PALOMAR-2026-12-07-000002"
+    relationship: other
+    note: >-
+      Palomar Registry entry by CoolRmal ("Transitive operators on classical Banach spaces:
+      prescribed spectra, inversion, dense orbits and norm closure"). Its
+      `prescribed_prime_divisors` theorem (taking P = ∅) already formalizes a quasinilpotent
+      Hilbert-space operator all of whose positive powers (and non-constant polynomials) are
+      transitive. What this repository establishes beyond PALOMAR-2026-12-07-000002 is: (1)
+      arbitrary prescribed all-k power decay `‖T ^ k‖ ≤ (φ k) ^ k` for every positive sequence φ
+      (`halmos_all_powers_isp_with_arbitrary_decay_l2`), yielding super-quasinilpotent factorial
+      decay and `k ‖(T ^ m) ^ k‖^(1/k) → 0` for every power T^m; and (2) the all-powers negative
+      resolution of Tcaciuc's 2019 Question 1 on ℓ²(ℕ, ℂ), showing infinitely many distinct
+      non-zero eigenvalues of `T ^ m + α • F`, strictly positive spectral radius, and trivial
+      stability set `K(T ^ m, F) = {0}` for every rank-one F and every α ≠ 0
+      (`all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`,
+      `not_tcaciuc_question_one_l2`).
+  - id: "PALOMAR-2026-12-05-000022"
+    relationship: other
+    note: >-
+      Palomar Registry entry by Lua Viana Reis ("A bounded operator on ℓ² with no non-trivial
+      closed invariant subset"), another extension of `anthropics/formal-math` in the
+      complementary direction of closed invariant subsets and dense orbits.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 7 compared theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: non-Hilbert Banach
+    spaces and rank-two or higher finite-rank perturbations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical design and initial Lean 4 formalization of the generalized
+        coupled-block infrastructure, alternating-tower all-powers decay construction, and
+        rank-one perturbation spectrum theorem in the source workspace (per-commit model
+        identifiers were not logged in source git metadata); and (2) an Antigravity agent session
+        on 2026-12-14 carrying out the standalone Lean 4.35.0 module-system port, zero-definition
+        Challenge.lean packaging, live citation and Palomar Registry verification, deterministic
+        hygiene audit, and remote Lean/Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 7 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling, licensing, and literature details deserve explicit disclosure:
+    (1) Zero custom definitions in Challenge.lean: all 7 compared theorem statements in
+    Challenge.lean use Mathlib types and predicates directly (`lp (fun _ : ℕ => ℂ) 2`,
+    `ContinuousLinearMap`, `Submodule`, `IsClosed`, `Filter.Tendsto`, `spectrum`,
+    `spectralRadius`, `Module.finrank`, `LinearMap.range`, `Set.Infinite`,
+    `TopologicalSpace.SeparableSpace`, `FiniteDimensional`), with zero custom definitions
+    (`definition_names: []`) and zero `_private` constants.
+    (2) Non-vacuity certifications: Challenge.lean explicitly certifies that
+    `lp (fun _ : ℕ => ℂ) 2` is separable (`l2_separable`), infinite-dimensional over ℂ
+    (`l2_not_finiteDimensional`), and admits bounded rank-one operators
+    (`exists_rank_one_operator_l2`), ensuring the rank-one quantifiers in
+    `all_powers_tcaciuc_counterexample_l2` and `not_tcaciuc_question_one_l2` are non-vacuous.
+    (3) Mixed licensing: the five adapted modules under `PowerTransitiveOperators/CoupledBlocks/`
+    remain under Apache-2.0 (`LICENSE-APACHE`, `NOTICE`, per-file SPDX headers preserving
+    Anthropic copyright and Mathlib sub-attributions), while original files use the repository
+    MIT license (`LICENSE`).
+    (4) Relationship to prior formalizations and naming: `PALOMAR-2026-12-07-000002` already
+    formalizes an all-powers transitive quasinilpotent Hilbert-space operator; this repository's
+    additional contributions are arbitrary prescribed all-k power decay `‖T ^ k‖ ≤ (φ k) ^ k`
+    and the all-powers negative resolution of Tcaciuc's 2019 Question 1 (infinite non-zero point
+    spectrum and trivial stability set `K(T^m, F) = {0}` under every rank-one perturbation).
+    Also note that the identifier `halmos_all_powers_isp_with_arbitrary_decay_l2` is retained
+    from the source development; all-powers transitivity is a companion question to Halmos
+    (1970) rather than one of his ten numbered problems.
+review:
+  status: unreviewed
+  reviewers:
+    - "Automated live Crossref DOI, arXiv, Hexagon, and Palomar Registry verification and deterministic repository audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (direct and renamed-module) on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Automated live queries against the Palomar
+    Registry on 2026-12-14 found zero existing entries addressing Tcaciuc's Question 1 or
+    rank-one spectral-radius stability sets, and confirmed PALOMAR-2026-12-12-000014,
+    PALOMAR-2026-12-07-000002, and PALOMAR-2026-12-05-000022.
+alignment:
+  namespace: PowerTransitiveOperators
+  statements:
+    - source: "Separability certification: ℓ²(ℕ, ℂ) is a separable topological space"
+      lean: "PowerTransitiveOperators.l2_separable"
+      module: Challenge
+      status: proved
+    - source: "Infinite-dimensionality certification: ℓ²(ℕ, ℂ) is not finite-dimensional over ℂ"
+      lean: "PowerTransitiveOperators.l2_not_finiteDimensional"
+      module: Challenge
+      status: proved
+    - source: "Non-vacuity witness: ℓ²(ℕ, ℂ) admits bounded rank-one operators"
+      lean: "PowerTransitiveOperators.exists_rank_one_operator_l2"
+      module: Challenge
+      status: proved
+    - source: "All-powers transitivity on ℓ²(ℕ, ℂ) with arbitrary prescribed all-k power decay ‖T^k‖ ≤ φ(k)^k (extending the coupled-block framework of hexagon:2612.00240v1)"
+      lean: "PowerTransitiveOperators.halmos_all_powers_isp_with_arbitrary_decay_l2"
+      module: Challenge
+      status: proved
+    - source: "Unified all-powers super-quasinilpotent transitive contraction on ℓ²(ℕ, ℂ) with infinitely many non-zero eigenvalues of T^m + α•F and trivial stability set K(T^m, F) = {0} for every m ≥ 1, rank-one F, and α ≠ 0"
+      lean: "PowerTransitiveOperators.all_powers_tcaciuc_counterexample_l2"
+      module: Challenge
+      status: proved
+    - source: "Existential separable infinite-dimensional complex Hilbert-space formulation of the all-powers super-quasinilpotent rank-one perturbation counterexample"
+      lean: "PowerTransitiveOperators.exists_separable_hilbert_all_powers_tcaciuc"
+      module: Challenge
+      status: proved
+    - source: "Direct negation on ℓ²(ℕ, ℂ) of Adi Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195)"
+      lean: "PowerTransitiveOperators.not_tcaciuc_question_one_l2"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib, the Lean 4 toolchain (Lean, Lake, Comparator), and Anthropic's Apache-2.0 isp-hilbert-spaces coupled-block infrastructure."

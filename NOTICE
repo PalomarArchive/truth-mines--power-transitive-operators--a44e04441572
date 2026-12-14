@@ -1,0 +1,67 @@
+# Third-Party Notices and Attribution
+
+Original modules in this repository (`Challenge.lean`, `Solution.lean`,
+`PowerTransitiveOperators.lean`, `PowerTransitiveOperators/Resolvent.lean`,
+`PowerTransitiveOperators/AlternatingTower.lean`,
+`PowerTransitiveOperators/RankOneSpectrum.lean`, and
+`PowerTransitiveOperators/Main.lean`) are licensed under the MIT License
+(see [`LICENSE`](LICENSE)).
+
+## `PowerTransitiveOperators/CoupledBlocks/` (Apache-2.0)
+
+The five modules under `PowerTransitiveOperators/CoupledBlocks/`
+(`PowerTransitiveOperators/CoupledBlocks/Blocks.lean`,
+`PowerTransitiveOperators/CoupledBlocks/Slots.lean`,
+`PowerTransitiveOperators/CoupledBlocks/Multipliers.lean`,
+`PowerTransitiveOperators/CoupledBlocks/Step.lean`, and
+`PowerTransitiveOperators/CoupledBlocks/Tower.lean`) are adapted from
+[Anthropic, *formal-math* (`isp-hilbert-spaces`), commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b`](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces)
+(Copyright 2026 Anthropic, PBC) and remain licensed under the
+[Apache License, Version 2.0](LICENSE-APACHE).
+
+### Modifications Made
+
+- Ported from Lean 4.34.1 to Lean 4.35.0 (`module` system), replacing broad
+  `import Mathlib` with targeted Lean and Mathlib `public import`s and placing
+  the adapted modules under namespace `PowerTransitiveOperators.CoupledBlocks`.
+- `PowerTransitiveOperators/CoupledBlocks/Blocks.lean` (adapted from upstream
+  `Minimal.Blocks`): generalized from `X ^ 2` polynomial ideals to arbitrary
+  vanishing orders `AlgK m` (`X ^ m * ℂ[X]`) and `I1K m`.
+- `PowerTransitiveOperators/CoupledBlocks/Slots.lean` (adapted from upstream
+  `Minimal.Slots`): ported to Lean 4.35.0 `module` syntax and targeted imports.
+- `PowerTransitiveOperators/CoupledBlocks/Multipliers.lean` (adapted from
+  upstream `Minimal.Lemma1`): generalized to root-of-unity orders `r ∈ {2, 3}`
+  (`(-1, 1)` and `(ω₃, ω₃², 1)`) with prescribed slot-count divisibility
+  `M ∣ (d + 1)`.
+- `PowerTransitiveOperators/CoupledBlocks/Step.lean` (adapted from upstream
+  `Minimal.Lemma2Setup`, `Minimal.Lemma2Reach`, `Minimal.Lemma2Split`, and
+  `Minimal.Lemma2`): generalized to cubic polynomial ideals `I1K 3` with both
+  2-root and 3-root discrete-Fourier coupled-block splitting
+  (`step_two_root`, `step_three_root`), prescribed slot-count divisibility
+  `M ∣ (d + 1)`, decoupled post-dimension `ε` bounds, and quadratic/cubic
+  boundary power-persistence estimates.
+- `PowerTransitiveOperators/CoupledBlocks/Tower.lean` (adapted from upstream
+  `Minimal.Tower`, `Minimal.Limit`, and `Minimal.Main`): generalized to
+  `I1K 3` and proves joint `(T^2, T^3)`-transitivity
+  (`Tower.no_invariant_subspace_of_sq_and_cube`).
+
+### Upstream Mathlib Proof-Tracking Sub-Attributions Retained Inline
+
+The following inline Mathlib (Apache-2.0) proof-tracking attributions from
+`anthropics/formal-math` are preserved verbatim in the adapted files:
+
+- `PowerTransitiveOperators/CoupledBlocks/Slots.lean`: `le_of_sq_le`, tracking
+  `Mathlib/Algebra/Order/Ring/Abs.lean` (Copyright (c) 2016 Jeremy Avigad;
+  Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro).
+- `PowerTransitiveOperators/CoupledBlocks/Multipliers.lean`:
+  `descPochhammer_smeval_eq_prod`, tracking
+  `Mathlib/RingTheory/Polynomial/Pochhammer.lean` (Copyright (c) 2020 Kim
+  Morrison) and `Mathlib/RingTheory/Binomial.lean` (Copyright (c) 2023 Scott
+  Carnahan).
+- `PowerTransitiveOperators/CoupledBlocks/Step.lean`: `norm_mul_le_of_le`,
+  tracking `Mathlib/Analysis/Normed/Ring/Basic.lean` (Copyright (c) 2018
+  Patrick Massot; Authors: Patrick Massot, Johannes Hölzl).
+- `PowerTransitiveOperators/CoupledBlocks/Tower.lean`: `embed_e_orthonormal`,
+  `embed_single`, `ℓ2_separable`, and `ℓ2_not_finiteDimensional`, tracking
+  `Mathlib/Analysis/InnerProductSpace/l2Space.lean` (Copyright (c) 2022
+  Heather Macbeth).
