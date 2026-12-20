@@ -35,30 +35,43 @@ the separable infinite-dimensional complex Hilbert space `ℓ²(ℕ, ℂ)` (`lp 
   all-powers transitivity is a companion question in this line rather than one of Halmos's ten
   numbered problems, though the identifier `halmos_all_powers_isp_with_arbitrary_decay_l2` is
   retained from the source development).
-- **Relation to `PALOMAR-2026-12-07-000002`**: CoolRmal's Palomar entry
-  `PALOMAR-2026-12-07-000002` (*Transitive operators on classical Banach spaces: prescribed
+- **Relation to `PALOMAR-2026-12-07-000002` and Badea (`arXiv:2612.11974`)**: CoolRmal's Palomar
+  entry `PALOMAR-2026-12-07-000002` (*Transitive operators on classical Banach spaces: prescribed
   spectra, inversion, dense orbits and norm closure*) already formalizes an all-powers (in fact,
   all-nonconstant-polynomial) transitive quasinilpotent Hilbert-space operator via its
-  `prescribed_prime_divisors` result with `P = ∅`. What this repository establishes beyond
-  `PALOMAR-2026-12-07-000002` is: (1) arbitrary prescribed all-`k` power decay
-  `‖T ^ k‖ ≤ (φ k) ^ k` for every positive sequence `φ : ℕ → ℝ`
-  (`halmos_all_powers_isp_with_arbitrary_decay_l2`), yielding super-quasinilpotent factorial decay
-  and `lim_{k → ∞} k * ‖(T ^ m) ^ k‖ ^ (1 / k) = 0` for every positive power `T ^ m`; and (2) the
-  all-powers negative resolution of Tcaciuc's 2019 Question 1 on `ℓ²(ℕ, ℂ)` with infinitely many
-  distinct non-zero eigenvalues of `T ^ m + α • F` and trivial spectral-radius stability set
-  `K(T ^ m, F) = {0}` for every bounded rank-one operator `F` and every `α ≠ 0`.
+  `prescribed_prime_divisors` result with `P = ∅`, and Badea (`arXiv:2612.11974`) constructs
+  quasinilpotent transitive Hilbert-space operators without establishing all-`n`
+  super-quasinilpotent decay `n ‖(T ^ m) ^ n‖ ^ (1 / n) → 0`. What this repository newly
+  establishes beyond those constructions is: (1) an unconditional contraction `T` on `ℓ²(ℕ, ℂ)`
+  with arbitrary prescribed all-`k` power decay `‖T ^ k‖ ≤ (φ k) ^ k` for every positive sequence
+  `φ : ℕ → ℝ` and all-powers transitivity (`halmos_all_powers_isp_with_arbitrary_decay_l2`),
+  yielding super-quasinilpotent factorial decay and `lim_{k → ∞} k * ‖(T ^ m) ^ k‖ ^ (1 / k) = 0`
+  for every positive power `T ^ m`; and (2) combining that construction with a self-contained
+  Lean 4 adaptation of the weak-resolvent criterion of Bračič et al. (`arXiv:2612.04103v2`), the
+  unconditional machine-checked negative resolution of Tcaciuc's 2019 Question 1 on `ℓ²(ℕ, ℂ)`
+  simultaneously across all positive powers `T ^ m`, with infinitely many distinct non-zero
+  eigenvalues of `T ^ m + α • F` and trivial spectral-radius stability set `K(T ^ m, F) = {0}`
+  for every bounded rank-one operator `F` and every `α ≠ 0`. Priority relative to unindexed work
+  outside the cited literature and Palomar Registry is unverified.
 - **Tcaciuc's Question 1 and rank-one spectral-radius stability**: A. Tcaciuc (*On quasinilpotent
   operators and the invariant subspace problem*, J. Math. Anal. Appl. **477**, 2019, 187–195,
   `doi:10.1016/j.jmaa.2019.04.026`, Question 1) asked whether every quasinilpotent bounded operator
   `Q` on an infinite-dimensional Banach space admits at least one bounded rank-one operator `F`
   such that `Q + F` remains quasinilpotent. J. Bračič, R. Drnovšek, M. Kandić, V. Müller, and
   A. Peperko (*Bounded spectral radii of rank-one perturbationsand invariant subspaces*,
-  `arXiv:2612.04103v2`, 2026-12-09, `doi:10.48550/arXiv.2612.04103`) studied the spectral-radius
-  stability set `K(T, F) = {α ∈ ℂ | r(T + α F) ≤ r(T)}` and the decay condition
-  `n ‖T ^ n‖ ^ (1 / n) → 0`. Theorems `all_powers_tcaciuc_counterexample_l2`,
-  `exists_separable_hilbert_all_powers_tcaciuc`, and `not_tcaciuc_question_one_l2` resolve
-  Tcaciuc's Question 1 in the negative on `ℓ²(ℕ, ℂ)` simultaneously across all positive powers
-  `T ^ m`.
+  `arXiv:2612.04103v2`, 2026-12-09, `doi:10.48550/arXiv.2612.04103`, Corollary 4.5, Theorem 6.3,
+  and Section 6) proved that if `n ‖T ^ n‖ ^ (1 / n) → 0`, then `K(T, F)` is `ℂ` or `{0}` and
+  the weak-resolvent entire function is either a polynomial or takes every complex value infinitely
+  many times, explicitly noting at the end of Section 6 that exhibiting a transitive operator `Q`
+  (or power `Q ^ k`) satisfying `n ‖(Q ^ k) ^ n‖ ^ (1 / n) → 0` would give `K(Q ^ k, F) = {0}`
+  for every rank-one `F` and answer Tcaciuc's Question 1 negatively, without constructing such an
+  operator. `PowerTransitiveOperators/RankOneSpectrum.lean` adapts this weak-resolvent
+  exponential-type-zero criterion in Lean 4 (replacing Hadamard factorization with inductive
+  `dslope` zero-factoring, global holomorphic logarithms, the maximum modulus principle, and
+  Borel–Carathéodory). Combined with our new all-powers arbitrary-decay operator construction,
+  theorems `all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`,
+  and `not_tcaciuc_question_one_l2` unconditionally resolve Tcaciuc's Question 1 in the negative
+  on `ℓ²(ℕ, ℂ)` simultaneously across all positive powers `T ^ m`.
 - **Scope boundary**: Non-Hilbert Banach spaces and rank-two or higher finite-rank perturbations
   are outside the scope of this repository.
 
@@ -108,7 +121,7 @@ lake comparator --config comparator.json
 
 ## Provenance and Citations
 
-### Adapted Source
+### Adapted Sources
 
 - **Anthropic**, *A counterexample to the invariant subspace problem on `ℓ²`*, Hexagon preprint
   `https://hexagonmath.org/2612.00240v1` (2026-12-02), and companion Apache-2.0 Lean 4 repository
@@ -116,15 +129,19 @@ lake comparator --config comparator.json
   (Copyright 2026 Anthropic, PBC). The five modules under `PowerTransitiveOperators/CoupledBlocks/`
   adapt and generalize its coupled-block tower infrastructure under Apache-2.0; see [`NOTICE`](NOTICE)
   for the file-by-file modification list and preserved Mathlib proof-tracking sub-attributions.
+- **J. Bračič, R. Drnovšek, M. Kandić, V. Müller, and A. Peperko**, *Bounded spectral radii of
+  rank-one perturbationsand invariant subspaces*, `arXiv:2612.04103v2` (2026-12-09),
+  `doi:10.48550/arXiv.2612.04103` (Corollary 4.5, Theorem 6.3, and Section 6).
+  `PowerTransitiveOperators/RankOneSpectrum.lean` adapts their weak-resolvent
+  exponential-type-zero rank-one perturbation criterion in a self-contained Lean 4 proof (using
+  `dslope` zero-factoring, global holomorphic logarithms, and Borel–Carathéodory instead of
+  Hadamard factorization).
 
 ### Background Literature and Related Formalizations
 
 - A. Tcaciuc, *On quasinilpotent operators and the invariant subspace problem*, Journal of
   Mathematical Analysis and Applications **477** (2019), 187–195,
   `doi:10.1016/j.jmaa.2019.04.026`.
-- J. Bračič, R. Drnovšek, M. Kandić, V. Müller, and A. Peperko, *Bounded spectral radii of
-  rank-one perturbationsand invariant subspaces*, `arXiv:2612.04103v2` (2026-12-09),
-  `doi:10.48550/arXiv.2612.04103`.
 - P. R. Halmos, *Ten problems in Hilbert space*, Bulletin of the American Mathematical Society
   **76** (1970), 887–934, `doi:10.1090/s0002-9904-1970-12502-2`.
 - C. Badea, *Quasinilpotent and quasidiagonal operators without invariant subspaces on real and
@@ -138,11 +155,13 @@ lake comparator --config comparator.json
 
 All Lean files in this repository were produced with agentic AI assistance under human supervision
 by Toru Tanaka; see [`formalization.yaml`](formalization.yaml) for structured provenance,
-automation, and review metadata.
+automation, and review metadata (`review.status: agent-reviewed`, reflecting distinct
+pre-submission automated editorial reviews and mechanical Lean/Comparator verification; no
+independent human mathematical peer review has yet been completed).
 
 ## License
 
-This repository uses mixed licensing:
+This repository uses mixed licensing (SPDX expression: `MIT AND Apache-2.0`):
 
 - Original files (`Challenge.lean`, `Solution.lean`, `PowerTransitiveOperators.lean`,
   `PowerTransitiveOperators/Resolvent.lean`, `PowerTransitiveOperators/AlternatingTower.lean`,

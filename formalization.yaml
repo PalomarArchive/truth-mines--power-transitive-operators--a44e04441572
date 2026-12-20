@@ -19,25 +19,29 @@ project:
     operator `T ^ m + α • F` possesses infinitely many distinct non-zero eigenvalues, has
     infinite non-zero spectrum, satisfies `0 < spectralRadius ℂ (T ^ m + α • F)`, and has
     trivial spectral-radius stability set
-    `{α : ℂ | spectralRadius ℂ (T ^ m + α • F) ≤ spectralRadius ℂ (T ^ m)} = {0}`. In
-    particular, this yields the existential separable complex Hilbert-space quasinilpotent
+    `{α : ℂ | spectralRadius ℂ (T ^ m + α • F) ≤ spectralRadius ℂ (T ^ m)} = {0}`. Combining
+    this new unconditional all-powers arbitrary-decay operator construction on ℓ²(ℕ, ℂ) with a
+    self-contained Lean 4 adaptation of the weak-resolvent super-quasinilpotent rank-one
+    criterion of Bračič, Drnovšek, Kandić, Müller, and Peperko (arXiv:2612.04103v2, Theorem 6.3
+    and Section 6) yields the existential separable complex Hilbert-space quasinilpotent
     counterexample (`exists_separable_hilbert_all_powers_tcaciuc`) and directly refutes Adi
-    Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195) on ℓ²(ℕ, ℂ)
-    (`not_tcaciuc_question_one_l2`). Challenge.lean also certifies separability (`l2_separable`),
-    infinite-dimensionality (`l2_not_finiteDimensional`), and existence of bounded rank-one
-    operators (`exists_rank_one_operator_l2`). The coupled-block modules under
-    `PowerTransitiveOperators/CoupledBlocks/` adapt `anthropics/formal-math`
+    Tcaciuc's Question 1 (J. Math. Anal. Appl. 477, 2019, 187–195) across all positive powers
+    `T ^ m` on ℓ²(ℕ, ℂ) (`not_tcaciuc_question_one_l2`). Challenge.lean also certifies
+    separability (`l2_separable`), infinite-dimensionality (`l2_not_finiteDimensional`), and
+    existence of bounded rank-one operators (`exists_rank_one_operator_l2`). The coupled-block
+    modules under `PowerTransitiveOperators/CoupledBlocks/` adapt `anthropics/formal-math`
     (`isp-hilbert-spaces`, commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b`, Apache-2.0; see
-    `LICENSE-APACHE` and `NOTICE`), while original modules use the repository MIT license (`LICENSE`).
+    `LICENSE-APACHE` and `NOTICE`), while original modules use the MIT license (`LICENSE`).
     Scope boundary: Banach spaces outside separable complex Hilbert spaces and rank-two or higher
-    finite-rank perturbations are outside scope. All 7 theorems in Solution.lean match
+    finite-rank perturbations are outside scope; priority relative to unindexed work outside the
+    cited literature and Palomar Registry is unverified. All 7 theorems in Solution.lean match
     Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide,
     and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
   authors:
     - Toru Tanaka
   responsible_maintainers:
     - Toru Tanaka
-  license: MIT
+  license: "MIT AND Apache-2.0"
 classification:
   arxiv:
     - math.FA
@@ -85,23 +89,32 @@ sources:
   - title: "Bounded spectral radii of rank-one perturbationsand invariant subspaces"
     type: paper
     id: "doi:10.48550/arXiv.2612.04103"
-    location: "arXiv:2612.04103v2 (2026-12-09)"
+    location: "arXiv:2612.04103v2 (2026-12-09), Corollary 4.5, Theorem 6.3, Corollary 6.7, and Section 6"
     authors:
       - Janko Bračič
       - Roman Drnovšek
       - Marko Kandić
       - Vladimir Müller
       - Aljoša Peperko
-    relationship: background
+    relationship: adapts
+    author_endorsement: not-contacted
     note: >-
       Studies the spectral-radius stability set K(T, F) = {α ∈ ℂ | r(T + α F) ≤ r(T)} for
-      rank-one perturbations F of bounded operators, extending Tcaciuc's characterization and
-      showing that for a quasinilpotent operator T with n ‖T^n‖^(1/n) → 0 and non-zero pairing
-      ⟨x, ξ⟩ ≠ 0, T + α F has a non-zero eigenvalue for every α ≠ 0. (The title retains the exact
-      arXiv spelling "perturbationsand".) Our `all_powers_tcaciuc_counterexample_l2` constructs
-      an explicit contraction T on ℓ²(ℕ, ℂ) whose every positive power T^m satisfies
-      k ‖(T^m)^k‖^(1/k) → 0, is transitive, has infinitely many non-zero eigenvalues for
-      T^m + α • F (for every rank-one F and every α ≠ 0), and has K(T^m, F) = {0}.
+      rank-one perturbations F = x ⊗ ξ of bounded operators. Theorem 6.3(ii) and Corollary 4.5
+      already prove that if T satisfies n ‖T^n‖^(1/n) → 0, then K(T, F) is ℂ or {0} and the
+      weak-resolvent entire function φ(z) = ∑ ⟨T^n x, ξ⟩ z^(n+1) is either a polynomial or takes
+      every complex value infinitely many times; the closing paragraph of Section 6 explicitly
+      notes that exhibiting a transitive operator Q (or some power Q^k) satisfying
+      n ‖(Q^k)^n‖^(1/n) → 0 would give K(Q^k, F) = {0} for every rank-one F and answer Tcaciuc's
+      Question 1 negatively, without constructing such an operator. (The title retains the exact
+      arXiv spelling "perturbationsand".) `PowerTransitiveOperators/RankOneSpectrum.lean` adapts
+      this weak-resolvent exponential-type-zero criterion in a self-contained Lean 4 proof
+      (replacing Hadamard's factorization theorem with inductive `dslope` zero-factoring, global
+      holomorphic logarithms, the maximum modulus principle, and Borel–Carathéodory). Combining
+      this adapted spectral criterion with our new unconditional construction of an all-powers
+      transitive contraction T on ℓ²(ℕ, ℂ) with arbitrary prescribed all-k power decay yields
+      `all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`, and
+      `not_tcaciuc_question_one_l2` simultaneously for every positive power T^m.
   - title: "Ten problems in Hilbert space"
     type: paper
     id: "doi:10.1090/s0002-9904-1970-12502-2"
@@ -125,7 +138,9 @@ sources:
     relationship: background
     note: >-
       Recent Hilbert-space invariant subspace study showing abundance of quasinilpotent,
-      quasidiagonal transitive operators on real and complex separable Hilbert spaces.
+      quasidiagonal transitive operators on real and complex separable Hilbert spaces. Its
+      constructions do not establish all-n super-quasinilpotent decay n ‖(T^m)^n‖^(1/n) → 0 or
+      all-powers transitivity, and do not resolve Tcaciuc's Question 1.
   - title: "A Hilbert space operator without non-trivial closed invariant subspaces: The coupled-block construction explained"
     type: paper
     id: "https://hexagonmath.org/2612.00458v1"
@@ -232,25 +247,49 @@ fidelity:
     remain under Apache-2.0 (`LICENSE-APACHE`, `NOTICE`, per-file SPDX headers preserving
     Anthropic copyright and Mathlib sub-attributions), while original files use the repository
     MIT license (`LICENSE`).
-    (4) Relationship to prior formalizations and naming: `PALOMAR-2026-12-07-000002` already
-    formalizes an all-powers transitive quasinilpotent Hilbert-space operator; this repository's
-    additional contributions are arbitrary prescribed all-k power decay `‖T ^ k‖ ≤ (φ k) ^ k`
-    and the all-powers negative resolution of Tcaciuc's 2019 Question 1 (infinite non-zero point
-    spectrum and trivial stability set `K(T^m, F) = {0}` under every rank-one perturbation).
-    Also note that the identifier `halmos_all_powers_isp_with_arbitrary_decay_l2` is retained
-    from the source development; all-powers transitivity is a companion question to Halmos
-    (1970) rather than one of his ten numbered problems.
+    (4) Relationship to prior work, attribution of the spectral step, and naming:
+    `PALOMAR-2026-12-07-000002` already formalizes an all-powers transitive quasinilpotent
+    Hilbert-space operator, and Badea (`arXiv:2612.11974`) constructs quasinilpotent transitive
+    Hilbert-space operators, without establishing all-n super-quasinilpotent decay
+    `n ‖(T^m)^n‖^(1/n) → 0`. Separately, Bračič et al. (`arXiv:2612.04103v2`, Theorem 6.3,
+    Corollary 4.5, and Section 6) already reduced a negative resolution of Tcaciuc's 2019
+    Question 1 (with trivial stability set `K(Q, F) = {0}` and infinitely many non-zero
+    eigenvalues) to exhibiting a transitive operator Q satisfying `n ‖Q^n‖^(1/n) → 0`, without
+    constructing such an operator. `PowerTransitiveOperators/RankOneSpectrum.lean` adapts that
+    weak-resolvent exponential-type-zero criterion in Lean 4 (using `dslope` zero-factoring,
+    global holomorphic logarithms, and Borel–Carathéodory instead of Hadamard factorization).
+    What this repository newly establishes is the unconditional construction on ℓ²(ℕ, ℂ) of a
+    bounded contraction T with arbitrary prescribed all-k power decay `‖T ^ k‖ ≤ (φ k) ^ k` and
+    all-powers transitivity (`halmos_all_powers_isp_with_arbitrary_decay_l2`), supplying the
+    missing operator with `k ‖(T ^ m) ^ k‖^(1/k) → 0` for every positive power `T ^ m` and
+    combining it with the adapted rank-one perturbation theorem to obtain the unconditional
+    machine-checked negative resolution of Tcaciuc's Question 1 across all powers `T ^ m`
+    (`all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`,
+    `not_tcaciuc_question_one_l2`). Priority relative to unindexed work outside the cited
+    literature and Palomar Registry is unverified. Also note that the identifier
+    `halmos_all_powers_isp_with_arbitrary_decay_l2` is retained from the source development;
+    all-powers transitivity is a companion question to Halmos (1970) rather than one of his ten
+    numbered problems.
 review:
-  status: unreviewed
+  status: agent-reviewed
   reviewers:
-    - "Automated live Crossref DOI, arXiv, Hexagon, and Palomar Registry verification and deterministic repository audit (not kernel-verified)"
-    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (direct and renamed-module) on the formal proofs"
+    - "claude-opus-5-5 (2026-12-20 distinct read-only pre-submission six-pass automated editorial review of the frozen Lean formalization and metadata at commit fe66ba88e9be73954613e5f849466bf581d83b8e against PalomarRegistry/PalomarPolicy commit 12dfdf712ddf2a51e3663b768ca4980a0a02583b; two metadata warnings prompted this metadata-only update)"
+    - "Cross-vendor Codex six-pass automated editorial review (2026-12-14 against PalomarPolicy@948d98a183daabdf3936c9524d3900ebe896d790; read-only)"
+    - "Deterministic standalone audit, live Crossref DOI / arXiv / Hexagon / Palomar Registry verification (2026-12-14 and 2026-12-20; not kernel-verified), and GitHub Actions PalomarSubmission full mechanical preflight (con-ron and nanoda kernels)"
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as responsible author and maintainer. Automated live queries against the Palomar
-    Registry on 2026-12-14 found zero existing entries addressing Tcaciuc's Question 1 or
-    rank-one spectral-radius stability sets, and confirmed PALOMAR-2026-12-12-000014,
-    PALOMAR-2026-12-07-000002, and PALOMAR-2026-12-05-000022.
+    No independent human mathematical peer review has yet been completed; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Separately from the development workflow,
+    the frozen Lean 4.35.0 formalization and specification underwent distinct read-only
+    pre-submission six-pass automated editorial reviews (2026-12-14 Codex; 2026-12-20
+    claude-opus-5-5 on commit fe66ba88 against PalomarPolicy commit
+    12dfdf712ddf2a51e3663b768ca4980a0a02583b, whose two metadata findings on SPDX mixed-license
+    reporting and Bračič et al. adaptation provenance are addressed in this metadata-only update),
+    alongside deterministic schema/citation checks and mechanical verification by Lean 4.35.0,
+    leanprover/comparator, and PalomarSubmission full preflight (con-ron and nanoda). Live
+    queries against the Palomar Registry on 2026-12-14 and 2026-12-20 confirmed zero existing
+    entries addressing Tcaciuc's Question 1 or all-k arbitrary-decay transitivity alongside
+    PALOMAR-2026-12-12-000014, PALOMAR-2026-12-07-000002, and PALOMAR-2026-12-05-000022; priority
+    relative to unindexed literature outside the cited sources and Palomar Registry is unverified.
 alignment:
   namespace: PowerTransitiveOperators
   statements:

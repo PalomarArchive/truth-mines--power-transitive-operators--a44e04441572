@@ -2,7 +2,7 @@
   "title": "All-Powers Transitive Operators with Arbitrary Decay and Negative Resolution of Tcaciuc's Question 1 on ℓ²(ℕ, ℂ) (Lean 4)",
   "description": "Standalone Lean 4.35.0 formalization over Mathlib proving two operator-theoretic theorems on the separable infinite-dimensional complex Hilbert space ℓ²(ℕ, ℂ): (1) for every positive sequence φ : ℕ → ℝ, there exists a bounded contraction T with all-k power decay ‖T ^ k‖ ≤ (φ k) ^ k for all k ≥ 1 such that every positive power T ^ m (m ≥ 1) has no non-trivial closed invariant subspaces; (2) specializing φ(k) = ((k + 1)²)⁻¹ yields a single bounded contraction T such that every power T ^ m (m ≥ 1) is super-quasinilpotent (∀ C > 0, ∃ M > 0, ∀ n, ‖(T ^ m) ^ n‖ ≤ M * C^n / n! and lim_{k → ∞} k ‖(T ^ m) ^ k‖^(1/k) = 0), transitive, satisfies spectrum ℂ (T ^ m) = {0} and spectralRadius ℂ (T ^ m) = 0, and for every bounded rank-one operator F and every α ≠ 0, T ^ m + α • F has infinitely many distinct non-zero eigenvalues, infinite non-zero spectrum, strictly positive spectral radius, and trivial spectral-radius stability set {α ∈ ℂ | spectralRadius ℂ (T ^ m + α • F) ≤ spectralRadius ℂ (T ^ m)} = {0}. In particular, this refutes Adi Tcaciuc's Question 1 (J. Math. Anal. Appl. 477 (2019), 187–195) on ℓ²(ℕ, ℂ). Adapts coupled-block infrastructure from anthropics/formal-math (isp-hilbert-spaces, Apache-2.0) under PowerTransitiveOperators/CoupledBlocks/ with original MIT-licensed modules elsewhere. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
   "upload_type": "software",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "creators": [
     {
       "name": "Tanaka, Toru",
