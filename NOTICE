@@ -4,8 +4,8 @@ Original modules in this repository (`Challenge.lean`, `Solution.lean`,
 `PowerTransitiveOperators.lean`, `PowerTransitiveOperators/Resolvent.lean`,
 `PowerTransitiveOperators/AlternatingTower.lean`,
 `PowerTransitiveOperators/RankOneSpectrum.lean`, and
-`PowerTransitiveOperators/Main.lean`) are licensed under the MIT License
-(see [`LICENSE`](LICENSE)).
+`PowerTransitiveOperators/Main.lean`) are licensed under the Apache License,
+Version 2.0 (see [`LICENSE`](LICENSE)).
 
 ## `PowerTransitiveOperators/CoupledBlocks/` (Apache-2.0)
 
@@ -17,7 +17,7 @@ The five modules under `PowerTransitiveOperators/CoupledBlocks/`
 `PowerTransitiveOperators/CoupledBlocks/Tower.lean`) are adapted from
 [Anthropic, *formal-math* (`isp-hilbert-spaces`), commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b`](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces)
 (Copyright 2026 Anthropic, PBC) and remain licensed under the
-[Apache License, Version 2.0](LICENSE-APACHE).
+[Apache License, Version 2.0](LICENSE).
 
 ### Modifications Made
 

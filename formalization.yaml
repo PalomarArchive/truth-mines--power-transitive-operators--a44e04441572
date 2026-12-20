@@ -31,7 +31,7 @@ project:
     existence of bounded rank-one operators (`exists_rank_one_operator_l2`). The coupled-block
     modules under `PowerTransitiveOperators/CoupledBlocks/` adapt `anthropics/formal-math`
     (`isp-hilbert-spaces`, commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b`, Apache-2.0; see
-    `LICENSE-APACHE` and `NOTICE`), while original modules use the MIT license (`LICENSE`).
+    `LICENSE` and `NOTICE`), and the entire standalone repository is licensed under Apache-2.0.
     Scope boundary: Banach spaces outside separable complex Hilbert spaces and rank-two or higher
     finite-rank perturbations are outside scope; priority relative to unindexed work outside the
     cited literature and Palomar Registry is unverified. All 7 theorems in Solution.lean match
@@ -41,7 +41,7 @@ project:
     - Toru Tanaka
   responsible_maintainers:
     - Toru Tanaka
-  license: "MIT AND Apache-2.0"
+  license: Apache-2.0
 classification:
   arxiv:
     - math.FA
@@ -67,7 +67,7 @@ sources:
       `6bb031d7ecd6f25331359cd20e5d4333f389da9b`, listed in `related_formalizations`). This
       formalization adapts and generalizes the five coupled-block modules under
       `PowerTransitiveOperators/CoupledBlocks/` (Apache-2.0, preserving all upstream copyright
-      and Mathlib sub-attributions; see `NOTICE` and `LICENSE-APACHE`) from quadratic `X ^ 2`
+      and Mathlib sub-attributions; see `NOTICE` and `LICENSE`) from quadratic `X ^ 2`
       ideals to cubic `X ^ 3` ideals with 2-root and 3-root discrete-Fourier splitting,
       prescribed slot-count divisibility, decoupled post-dimension decay bounds, and joint
       `(T^2, T^3)`-transitivity, then builds the original alternating-tower decay and rank-one
@@ -169,7 +169,7 @@ related_formalizations:
       Upstream Apache-2.0 Lean 4 formalization of the single-power invariant subspace problem
       counterexample on ℓ²(ℕ, ℂ). The five modules under `PowerTransitiveOperators/CoupledBlocks/`
       adapt and generalize its coupled-block tower infrastructure under Apache-2.0 (see `NOTICE`
-      and `LICENSE-APACHE`).
+      and `LICENSE`).
   - id: "PALOMAR-2026-12-12-000014"
     relationship: builds-on
     note: >-
@@ -243,10 +243,11 @@ fidelity:
     (`l2_not_finiteDimensional`), and admits bounded rank-one operators
     (`exists_rank_one_operator_l2`), ensuring the rank-one quantifiers in
     `all_powers_tcaciuc_counterexample_l2` and `not_tcaciuc_question_one_l2` are non-vacuous.
-    (3) Mixed licensing: the five adapted modules under `PowerTransitiveOperators/CoupledBlocks/`
-    remain under Apache-2.0 (`LICENSE-APACHE`, `NOTICE`, per-file SPDX headers preserving
-    Anthropic copyright and Mathlib sub-attributions), while original files use the repository
-    MIT license (`LICENSE`).
+    (3) Licensing and third-party notices: the entire standalone repository is licensed under
+    Apache-2.0 (`LICENSE`). The five adapted modules under
+    `PowerTransitiveOperators/CoupledBlocks/` preserve all upstream Anthropic copyright notices,
+    modification disclosures, and inline Mathlib proof-tracking sub-attributions (`NOTICE` and
+    per-file SPDX headers).
     (4) Relationship to prior work, attribution of the spectral step, and naming:
     `PALOMAR-2026-12-07-000002` already formalizes an all-powers transitive quasinilpotent
     Hilbert-space operator, and Badea (`arXiv:2612.11974`) constructs quasinilpotent transitive
@@ -273,7 +274,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "claude-opus-5-5 (2026-12-20 distinct read-only pre-submission six-pass automated editorial review of the frozen Lean formalization and metadata at commit fe66ba88e9be73954613e5f849466bf581d83b8e against PalomarRegistry/PalomarPolicy commit 12dfdf712ddf2a51e3663b768ca4980a0a02583b; two metadata warnings prompted this metadata-only update)"
+    - "claude-opus-5-5 (2026-12-20 distinct read-only pre-submission six-pass automated editorial reviews of the frozen Lean formalization and metadata at commits fe66ba88e9be73954613e5f849466bf581d83b8e and 97a35721bb0fe7e1857abfef73816baf34d6a5df against PalomarRegistry/PalomarPolicy commit 12dfdf712ddf2a51e3663b768ca4980a0a02583b; commit 97a35721 passed all six steps with zero findings, after which this license-only unification aligned the repository under a single Apache-2.0 LICENSE file for PalomarSubmission preflight)"
     - "Cross-vendor Codex six-pass automated editorial review (2026-12-14 against PalomarPolicy@948d98a183daabdf3936c9524d3900ebe896d790; read-only)"
     - "Deterministic standalone audit, live Crossref DOI / arXiv / Hexagon / Palomar Registry verification (2026-12-14 and 2026-12-20; not kernel-verified), and GitHub Actions PalomarSubmission full mechanical preflight (con-ron and nanoda kernels)"
   notes: >-
@@ -281,15 +282,16 @@ review:
     the workflow as responsible author and maintainer. Separately from the development workflow,
     the frozen Lean 4.35.0 formalization and specification underwent distinct read-only
     pre-submission six-pass automated editorial reviews (2026-12-14 Codex; 2026-12-20
-    claude-opus-5-5 on commit fe66ba88 against PalomarPolicy commit
-    12dfdf712ddf2a51e3663b768ca4980a0a02583b, whose two metadata findings on SPDX mixed-license
-    reporting and Bračič et al. adaptation provenance are addressed in this metadata-only update),
-    alongside deterministic schema/citation checks and mechanical verification by Lean 4.35.0,
-    leanprover/comparator, and PalomarSubmission full preflight (con-ron and nanoda). Live
-    queries against the Palomar Registry on 2026-12-14 and 2026-12-20 confirmed zero existing
-    entries addressing Tcaciuc's Question 1 or all-k arbitrary-decay transitivity alongside
-    PALOMAR-2026-12-12-000014, PALOMAR-2026-12-07-000002, and PALOMAR-2026-12-05-000022; priority
-    relative to unindexed literature outside the cited sources and Palomar Registry is unverified.
+    claude-opus-5-5 on commits fe66ba88 and 97a35721 against PalomarPolicy commit
+    12dfdf712ddf2a51e3663b768ca4980a0a02583b, clearing all six steps with zero findings at
+    97a35721; this commit unifies the standalone repository license under Apache-2.0 with zero
+    Lean code changes), alongside deterministic schema/citation checks and mechanical verification
+    by Lean 4.35.0, leanprover/comparator, and PalomarSubmission full preflight (con-ron and
+    nanoda). Live queries against the Palomar Registry on 2026-12-14 and 2026-12-20 confirmed
+    zero existing entries addressing Tcaciuc's Question 1 or all-k arbitrary-decay transitivity
+    alongside PALOMAR-2026-12-12-000014, PALOMAR-2026-12-07-000002, and PALOMAR-2026-12-05-000022;
+    priority relative to unindexed literature outside the cited sources and Palomar Registry is
+    unverified.
 alignment:
   namespace: PowerTransitiveOperators
   statements:

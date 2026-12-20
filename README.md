@@ -96,18 +96,18 @@ primitives (zero custom definitions, zero `_private` constants) and proved in
 
 | Module | License | Verified Public Definitions and Declarations |
 | :--- | :--- | :--- |
-| `Challenge.lean` | MIT | Zero-definition Mathlib-only challenge interface stating all 7 compared theorems |
-| `PowerTransitiveOperators/Resolvent.lean` | MIT | `ringInverse_eq_of_mul_eq_one`, `mul_resolvent_eq_one`, `resolvent_mul_eq_one`, `mem_resolventSet_smul_iff`, `resolvent_smul`, `isUnit_one_sub_smul_iff`, `ringInverse_one_sub_smul`, `differentiableAt_ringInverse_one_sub_smul`, `hasDerivAt_ringInverse_one_sub_smul_zero`, `conjIsometry`, `resolventSet_conjIsometry`, `resolvent_conjIsometry`, `restrictInvariant`, `mem_resolventSet_restrictInvariant`, `resolvent_restrictInvariant`, `mem_spectrum_of_eigenvector` |
+| `Challenge.lean` | Apache-2.0 | Zero-definition Mathlib-only challenge interface stating all 7 compared theorems |
+| `PowerTransitiveOperators/Resolvent.lean` | Apache-2.0 | `ringInverse_eq_of_mul_eq_one`, `mul_resolvent_eq_one`, `resolvent_mul_eq_one`, `mem_resolventSet_smul_iff`, `resolvent_smul`, `isUnit_one_sub_smul_iff`, `ringInverse_one_sub_smul`, `differentiableAt_ringInverse_one_sub_smul`, `hasDerivAt_ringInverse_one_sub_smul_zero`, `conjIsometry`, `resolventSet_conjIsometry`, `resolvent_conjIsometry`, `restrictInvariant`, `mem_resolventSet_restrictInvariant`, `resolvent_restrictInvariant`, `mem_spectrum_of_eigenvector` |
 | `PowerTransitiveOperators/CoupledBlocks/Blocks.lean` | Apache-2.0 | `IsBlock`, `AlgK`, `I1K`, `l1`, `ell`, `CoeffBoundK`, `LconstK`, `ell_X_pow_mul_le`, `norm_aeval_intertwine`, `exists_coeffBoundK`, `LconstK_spec`, `IsBlock.pow_eq_zero` |
 | `PowerTransitiveOperators/CoupledBlocks/Slots.lean` | Apache-2.0 | `Pw`, `prj`, `mkPi`, `sing`, `coord`, `lift`, `shift`, `isq2`, `sq2`, `Vminus`, `Vplus`, `Vmap`, `sepOp` |
 | `PowerTransitiveOperators/CoupledBlocks/Multipliers.lean` | Apache-2.0 | `ω3`, `ω3_sq_add_ω3_add_one`, `ω3_cubed`, `norm_ω3`, `norm_ω3_sq`, `prod_three_roots_X`, `exists_multipliers_two`, `exists_multipliers_three` |
 | `PowerTransitiveOperators/CoupledBlocks/Step.lean` | Apache-2.0 | `norm_mul_le_of_le`, `step_two_root`, `step_three_root` |
 | `PowerTransitiveOperators/CoupledBlocks/Tower.lean` | Apache-2.0 | `ℓ2`, `Tower`, `Tower.gam`, `Tower.up`, `Tower.splitting`, `Tower.fibers`, `IsEmbed`, `exists_embed`, `Tower.exists_limit_op`, `Tower.IsLimit`, `Tower.exists_limit`, `Tower.no_invariant_subspace_of_sq_and_cube`, `Tower.no_invariant_subspace`, `ℓ2_separable`, `ℓ2_not_finiteDimensional` |
-| `PowerTransitiveOperators/AlternatingTower.lean` | MIT | `decayEnv`, `decayEnv_pos`, `decayEnv_le_half`, `decayEnv_antitone`, `two_mul_decayEnv_pow_le`, `stepExp`, `AltLevel`, `AltLink`, `altTower`, `exists_all_powers_transitive_with_decay`, `IsSuperQuasinilpotent`, `isSuperQuasinilpotent_pow_of_inv_sq_decay` |
-| `PowerTransitiveOperators/RankOneSpectrum.lean` | MIT | `rankOneOp`, `innerRightCLM`, `IsRankOne`, `isRankOne_iff_ne_zero_and_finrank_le_one`, `isRankOne_iff_exists_rankOneOp`, `neumannSeries`, `isUnit_one_sub_smul_of_superQuasinilpotent`, `spectrum_and_spectralRadius_of_superQuasinilpotent`, `weakResolvent`, `weakResolvent_exponential_type_zero`, `frequently_inner_pow_ne_zero`, `exists_poly_of_entire_exp_type_zero_finite_zeros`, `nonZeroPointSpectrum`, `nonZeroPointSpectrum_subset_spectrum_diff_zero`, `spectralRadiusStabilitySet`, `infinite_nonZeroPointSpectrum_of_superQuasinilpotent_transitive` |
-| `PowerTransitiveOperators/Main.lean` | MIT | `l2_separable`, `l2_not_finiteDimensional`, `exists_rank_one_operator_l2`, `halmos_all_powers_isp_with_arbitrary_decay_l2`, `all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`, `not_tcaciuc_question_one_l2` |
-| `PowerTransitiveOperators.lean` | MIT | Root library re-exporting all submodules under `PowerTransitiveOperators/` |
-| `Solution.lean` | MIT | Thin top-level entry point re-exporting `PowerTransitiveOperators` for Palomar Comparator |
+| `PowerTransitiveOperators/AlternatingTower.lean` | Apache-2.0 | `decayEnv`, `decayEnv_pos`, `decayEnv_le_half`, `decayEnv_antitone`, `two_mul_decayEnv_pow_le`, `stepExp`, `AltLevel`, `AltLink`, `altTower`, `exists_all_powers_transitive_with_decay`, `IsSuperQuasinilpotent`, `isSuperQuasinilpotent_pow_of_inv_sq_decay` |
+| `PowerTransitiveOperators/RankOneSpectrum.lean` | Apache-2.0 | `rankOneOp`, `innerRightCLM`, `IsRankOne`, `isRankOne_iff_ne_zero_and_finrank_le_one`, `isRankOne_iff_exists_rankOneOp`, `neumannSeries`, `isUnit_one_sub_smul_of_superQuasinilpotent`, `spectrum_and_spectralRadius_of_superQuasinilpotent`, `weakResolvent`, `weakResolvent_exponential_type_zero`, `frequently_inner_pow_ne_zero`, `exists_poly_of_entire_exp_type_zero_finite_zeros`, `nonZeroPointSpectrum`, `nonZeroPointSpectrum_subset_spectrum_diff_zero`, `spectralRadiusStabilitySet`, `infinite_nonZeroPointSpectrum_of_superQuasinilpotent_transitive` |
+| `PowerTransitiveOperators/Main.lean` | Apache-2.0 | `l2_separable`, `l2_not_finiteDimensional`, `exists_rank_one_operator_l2`, `halmos_all_powers_isp_with_arbitrary_decay_l2`, `all_powers_tcaciuc_counterexample_l2`, `exists_separable_hilbert_all_powers_tcaciuc`, `not_tcaciuc_question_one_l2` |
+| `PowerTransitiveOperators.lean` | Apache-2.0 | Root library re-exporting all submodules under `PowerTransitiveOperators/` |
+| `Solution.lean` | Apache-2.0 | Thin top-level entry point re-exporting `PowerTransitiveOperators` for Palomar Comparator |
 
 ## Building and Verifying
 
@@ -161,11 +161,14 @@ independent human mathematical peer review has yet been completed).
 
 ## License
 
-This repository uses mixed licensing (SPDX expression: `MIT AND Apache-2.0`):
+This entire repository is licensed under the **Apache License, Version 2.0** (SPDX identifier:
+`Apache-2.0`) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 - Original files (`Challenge.lean`, `Solution.lean`, `PowerTransitiveOperators.lean`,
   `PowerTransitiveOperators/Resolvent.lean`, `PowerTransitiveOperators/AlternatingTower.lean`,
   `PowerTransitiveOperators/RankOneSpectrum.lean`, `PowerTransitiveOperators/Main.lean`, and
-  repository metadata/documentation) are licensed under the **MIT License** — see [`LICENSE`](LICENSE).
-- The five adapted modules under `PowerTransitiveOperators/CoupledBlocks/` remain under the
-  **Apache License, Version 2.0** — see [`LICENSE-APACHE`](LICENSE-APACHE) and [`NOTICE`](NOTICE).
+  repository metadata/documentation) are Copyright (c) 2026 Toru Tanaka and licensed under
+  Apache-2.0.
+- The five adapted modules under `PowerTransitiveOperators/CoupledBlocks/` are adapted from
+  `anthropics/formal-math` (`isp-hilbert-spaces`) under Apache-2.0, preserving all upstream
+  copyright notices and Mathlib proof-tracking sub-attributions — see [`NOTICE`](NOTICE).
